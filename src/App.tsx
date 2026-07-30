@@ -1,10 +1,9 @@
-import { Outlet } from "react-router-dom"
+import Public_layout from "./layers/public_layout"
 
 function App() {
   return (
     <>
-      <h1>App</h1>
-      <Outlet />
+      <Public_layout />
     </>
   )
 }

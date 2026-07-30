@@ -1,1 +1,77 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6d28d9;
+  --color-primary-light: #8b5cf6;
+  --color-primary-dark: #5b21b6;
+
+  --color-secondary: #ec4899;
+
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+
+  --color-border: #e2e8f0;
+}
+body {
+  font-family: "Roboto", "Poppins";
+}
+
+@layer components {
+  /* ! Layout */
+  .title {
+    @apply text-3xl md:text-4xl text-text font-extrabold tracking-tight;
+  }
+  .page-title {
+    @apply text-2xl font-bold rounded-xs;
+  }
+  .page-description {
+    @apply text-text-muted text-sm;
+  }
+  .price {
+    @apply text-lg font-semibold text-primary;
+  }
+  .wrapper {
+    @apply mx-10 md:mx-20 lg:mx-40 max-w-7xl;
+  }
+
+  /* ! Buttons */
+  .btn-primary {
+    @apply px-5 py-3 rounded-xl bg-primary text-surface font-semibold transition-all duration-300 hover:bg-primary/90 hover:scale-105 active:scale-95;
+  }
+  .btn-secondary {
+    @apply px-5 py-3 rounded-xl border border-slate-300 bg-surface hover:bg-slate-100 transition;
+  }
+  .btn-danger {
+    @apply rounded-xl bg-danger text-surface px-4 py-2 hover:bg-red-600 transition;
+  }
+
+  /* ! Card */
+  .product_card {
+    @apply bg-surface rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 p-5 flex items-center justify-between;
+  }
+  .cart_card {
+    @apply bg-surface rounded-2xl border border-slate-200 p-4 flex justify-between items-center;
+  }
+
+  /* ! Badge */
+  .bagde {
+    @apply bg-primary text-surface text-xs px-2 py-1 rounded-full absolute -top-1 -right-1;
+  }
+  .icon-header{
+    @apply p-2 rounded-md hover:shadow hover:bg-background text-text transition-all duration-300 cursor-pointer
+  }
+
+  .articles_number {
+    @apply rounded-2xl bg-violet-50 p-5;
+  }
+  .total_article {
+    @apply rounded-2xl bg-linear-to-r from-primary to-pink-500 text-surface p-6;
+  }
+}
