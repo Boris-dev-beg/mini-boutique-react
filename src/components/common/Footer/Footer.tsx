@@ -13,11 +13,11 @@ const Tab_bar = [
     href: "/cart"
   },
 ];
-const LinkStyle = ({ isActive }: { isActive: boolean }) => (isActive ? "text-primary flex flex-col items-center justify-center" : " text-text-muted flex flex-col items-center justify-center hover:text-primary")
+const LinkStyle = ({ isActive }: { isActive: boolean }) => (isActive ? "text-primary flex flex-col items-center justify-center w-full" : " text-text-muted flex flex-col items-center justify-center hover:text-primary w-full")
 
 export default function Footer() {
   return (
-    <footer className="wrapper flex items-center justify-between lg:justify-evenly px-10 sm:px-15 py-5 bg-surface shadow-md rounded-md">
+    <footer className="wrapper flex items-center justify-between lg:justify-evenly gap-2 md:gap-40 md:px-20 py-5 bg-surface shadow-md rounded-md sticky bottom-0">
       {Tab_bar.map((elt) => {
         const Icon = elt.icon;
         return (
@@ -26,8 +26,8 @@ export default function Footer() {
             key={elt.label}
             className={LinkStyle}
           >
-            <Icon className="size-9" />
-            <h2>{elt.label}</h2>
+            <Icon className="size-6" />
+            <h2 className="text-sm">{elt.label}</h2>
           </NavLink>
         );
       })}

@@ -6,7 +6,7 @@ export default function Public_layout() {
   return (
     <>
       <Header />
-      <main className="flex-1 wrapper">
+      <main className="flex-1 wrapper overflow-y-auto scrollbar-none">
         <Outlet />
       </main>
       <Footer />

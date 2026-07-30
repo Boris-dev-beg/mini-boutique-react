@@ -26,24 +26,24 @@ body {
 @layer components {
   /* ! Layout */
   .title {
-    @apply text-3xl md:text-4xl text-text font-extrabold tracking-tight;
+    @apply text-2xl md:text-3xl text-text font-extrabold tracking-tight;
   }
   .page-title {
-    @apply text-2xl font-bold rounded-xs;
+    @apply text-2xl font-bold;
   }
   .page-description {
-    @apply text-text-muted text-sm;
+    @apply text-text-muted text-xs md:text-sm;
   }
   .price {
     @apply text-lg font-semibold text-primary;
   }
   .wrapper {
-    @apply mx-10 md:mx-20 lg:mx-40 max-w-7xl;
+    @apply mx-10 md:mx-20 lg:mx-30 max-w-7xl;
   }
 
   /* ! Buttons */
   .btn-primary {
-    @apply px-5 py-3 rounded-xl bg-primary text-surface font-semibold transition-all duration-300 hover:bg-primary/90 hover:scale-105 active:scale-95;
+    @apply px-5 py-3 rounded-xl bg-primary text-surface font-semibold transition-all duration-300 hover:bg-primary/90 hover:scale-105 active:scale-95 flex items-center justify-center gap-1.5;
   }
   .btn-secondary {
     @apply px-5 py-3 rounded-xl border border-slate-300 bg-surface hover:bg-slate-100 transition;
@@ -62,7 +62,7 @@ body {
 
   /* ! Badge */
   .bagde {
-    @apply bg-primary text-surface text-xs px-2 py-1 rounded-full absolute -top-1 -right-1;
+    @apply bg-primary text-surface text-[10px] md:text-xs px-2 py-1 rounded-full absolute -top-1 -right-1;
   }
   .icon-header{
     @apply p-2 rounded-md hover:shadow hover:bg-background text-text transition-all duration-300 cursor-pointer
