@@ -25,7 +25,7 @@ export default function Cart_Item({
   }, [quantity, onUpdateQte]);
   // ! Render
   return (
-    <div className="cart_card gap-3">
+    <div className="cart_card gap-3 select-none">
       <div className="flex gap-2 items-center">
         <span className="size-20 rounded-lg overflow-hidden">
           <img
@@ -42,14 +42,14 @@ export default function Cart_Item({
       <div className="flex gap-3 ">
         <span className="flex gap-3 items-center rounded-md border border-border px-5 py-1">
           <p>{quantity}</p>
-          <span className="flex flex-col">
+          <span className="flex flex-col cursor-pointer">
             <ChevronUp
               onClick={() => setQuantity((qte) => qte + 1)}
-              className="size-5 hover:bg-slate-50 rounded-md"
+              className="size-5 hover:bg-slate-50 rounded-md active:-translate-y-0.5"
             />
             <ChevronDown
               onClick={() => setQuantity((qte) => (qte >= 2 ? qte - 1 : 1))}
-              className="size-5 hover:bg-slate-50 rounded-md"
+              className="size-5 hover:bg-slate-50 rounded-md active:translate-y-0.5"
             />
           </span>
         </span>

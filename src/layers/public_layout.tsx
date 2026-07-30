@@ -7,9 +7,10 @@ import type { ContextType } from "../types/type";
 export default function Public_layout() {
   // ! State
   const [Cart, setCart] = useState<ContextType>();
+  // ! Render
   return (
     <>
-      <Header />
+      <Header Cart={Cart} />
       <main className="flex-1 wrapper overflow-y-auto scrollbar-none">
         <Outlet context={[Cart, setCart]} />
       </main>

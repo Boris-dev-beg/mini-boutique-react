@@ -1,9 +1,10 @@
 import PageHeader from "../../components/common/Page_header/PageHeader";
-import { HeaderInfo } from "../../data/MockData";
+import { HeaderInfo_Product } from "../../data/MockData";
 import ProductCard from "../../components/card/productCard";
 import { useEffect, useState } from "react";
 import type { CartItem, ContextType, Product } from "../../types/type";
 import { useOutletContext } from "react-router-dom";
+import LoadingCard from "../../components/ui/common/LoadingCard";
 
 const fetchPRoducts = async () => {
   try {
@@ -51,25 +52,25 @@ export default function Products() {
     }
   }, [productToAdd, setCart]);
 
-  console.log(Cart)
+  console.log(Cart);
 
   // ! Functions
   useEffect(() => {
     const getProducts = async () => {
       setLoading(true);
       const data = await fetchPRoducts();
-      setLoading(false);
       setProducts(data);
+      setLoading(false);
     };
     getProducts();
   }, []);
 
   // ! Render
-  if (loading) return <h1>loading....</h1>;
+  if (loading) return <LoadingCard />;
 
   return (
     <div className="bg-primary-light rounded-t-xl">
-      <PageHeader headerInfo={HeaderInfo} />
+      <PageHeader headerInfo={HeaderInfo_Product} />
       <div className="bg-surface rounded-t-4xl p-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
         {Products.map((product) => (
           <ProductCard
