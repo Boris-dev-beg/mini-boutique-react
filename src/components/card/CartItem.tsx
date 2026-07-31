@@ -1,5 +1,4 @@
 import { ChevronDown, ChevronUp, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
 
 export default function Cart_Item({
   item,
@@ -17,12 +16,13 @@ export default function Cart_Item({
   };
 }) {
   // ! State
-  const [quantity, setQuantity] = useState<number>(item.quantity);
   const price = new Intl.NumberFormat("fr-FR").format(item.price);
+
   // ! Functions
-  useEffect(() => {
-    onUpdateQte(quantity);
-  }, [quantity, onUpdateQte]);
+  const increment = () => onUpdateQte(item.quantity + 1);
+  const decrement = () =>
+    onUpdateQte(item.quantity >= 2 ? item.quantity - 1 : 1);
+
   // ! Render
   return (
     <div className="cart_card gap-3 select-none">
@@ -41,15 +41,15 @@ export default function Cart_Item({
       </div>
       <div className="flex gap-3 ">
         <span className="flex gap-3 items-center rounded-md border border-border px-5 py-1">
-          <p>{quantity}</p>
+          <p>{item.quantity}</p>
           <span className="flex flex-col cursor-pointer">
             <ChevronUp
-              onClick={() => setQuantity((qte) => qte + 1)}
-              className="size-5 hover:bg-slate-50 rounded-md active:-translate-y-0.5"
+              onClick={increment}
+              className="btn-increment"
             />
             <ChevronDown
-              onClick={() => setQuantity((qte) => (qte >= 2 ? qte - 1 : 1))}
-              className="size-5 hover:bg-slate-50 rounded-md active:translate-y-0.5"
+              onClick={decrement}
+              className="btn-increment"
             />
           </span>
         </span>

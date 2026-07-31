@@ -1,7 +1,8 @@
 import { ShoppingBasket, Trash2 } from "lucide-react";
 import Loader from "./Loader";
-import type { ContextType } from "../../../types/type";
+import type { CartItem } from "../../../types/type";
 import { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
 
 export const DeletAllBtn = ({ onClick }: { onClick: () => void }) => {
   return (
@@ -15,10 +16,10 @@ export const DeletAllBtn = ({ onClick }: { onClick: () => void }) => {
   );
 };
 
-export const ShoppingBtn = ({ Cart }: { Cart: ContextType | undefined }) => {
+export const ShoppingBtn = ({ Cart }: { Cart: CartItem[] }) => {
   // ! State
   const [loading, setLoading] = useState(false);
-  const [cartLenght, setCartLenght] = useState<number>(Cart ? Cart.length : 0);
+  const [cartLenght, setCartLenght] = useState<number>(0);
 
   // ! Functions
   useEffect(() => {
@@ -26,7 +27,15 @@ export const ShoppingBtn = ({ Cart }: { Cart: ContextType | undefined }) => {
       setLoading(true);
       setTimeout(() => {
         setLoading(false);
-        setCartLenght(Cart ? Cart.length : 0);
+        if (Cart) {
+          const totalQuantity = Cart.reduce(
+            (acc, item) => acc + item.quantity,
+            0,
+          );
+          setCartLenght(totalQuantity);
+        } else {
+          setCartLenght(0);
+        }
       }, 500);
     };
     setLenght();
@@ -34,10 +43,10 @@ export const ShoppingBtn = ({ Cart }: { Cart: ContextType | undefined }) => {
 
   // ! Render
   return (
-    <span className="relative icon-header">
+    <NavLink to={"/cart"} className="relative icon-header">
       {loading && <Loader />}
       <ShoppingBasket className="size-7" />
       <b className="bagde">{cartLenght}</b>
-    </span>
+    </NavLink>
   );
 };

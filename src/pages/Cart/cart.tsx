@@ -33,22 +33,18 @@ export default function Cart() {
       }
     };
     setQte();
-    console.log("Rendu...");
   }, [Cart]);
 
   const onUpdateQte = (qte: number, prod1: CartItem) => {
-    // setCart((prev) =>
-    //   prev.map((prod) => {
-    //     if (prod.id !== prod1.id) return prod;
+    if (qte < 1) return;
 
-    //     if (prod.quantity === qte) return prod;
-
-    //     return {
-    //       ...prod,
-    //       quantity: qte,
-    //     };
-    //   }),
-    // );
+    setCart((prev) =>
+      prev.map((prod) => {
+        if (prod.id !== prod1.id) return prod;
+        if (prod.quantity === qte) return prod;
+        return { ...prod, quantity: qte };
+      }),
+    );
   };
 
   // ! Render

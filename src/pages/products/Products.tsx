@@ -52,8 +52,6 @@ export default function Products() {
     }
   }, [productToAdd, setCart]);
 
-  console.log(Cart);
-
   // ! Functions
   useEffect(() => {
     const getProducts = async () => {

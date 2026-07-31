@@ -3,8 +3,8 @@ import { NavLink } from "react-router-dom";
 
 const LinkStyle = ({ isActive }: { isActive: boolean }) =>
   isActive
-    ? "text-primary flex flex-col items-center justify-center w-full"
-    : " text-text-muted flex flex-col items-center justify-center hover:text-primary w-full";
+    ? "text-primary flex flex-col items-center justify-center w-full bg-primary/20 shadow-2xs shadow-primary/50 rounded-full py-2 transition-all duration-300 ease-in-out"
+    : "py-2 text-text-muted hover:bg-primary/10 hover:shadow-xs shadow-primary rounded-full flex flex-col items-center justify-center hover:text-primary w-full";
 
 export const FooterLink = ({
   elt,
